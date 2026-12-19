@@ -41,3 +41,12 @@ def obter(id: int):
     if id not in _tarefas:
         raise HTTPException(status_code=404, detail="Tarefa não encontrada")
     return _tarefas[id]
+
+
+@app.put("/tarefas/{id}")
+def atualizar(id: int, dados: TarefaUpdate):
+    if id not in _tarefas:
+        raise HTTPException(status_code=404, detail="Tarefa não encontrada")
+    _tarefas[id]["titulo"] = dados.titulo
+    _tarefas[id]["concluida"] = dados.concluida
+    return _tarefas[id]
